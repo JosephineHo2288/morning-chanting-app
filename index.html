@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="每日早課" />
+  <meta name="apple-mobile-web-app-title" content="每日功課" />
   <meta name="theme-color" content="#0f1115" />
-  <title>每日早課 App</title>
+  <title>每日功課 App</title>
   <style>
     :root {
       --bg: #0f1115;
@@ -121,15 +121,22 @@
 
     .step-strip {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 6px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px;
+      max-height: 112px;
+      overflow-y: auto;
+    }
+
+    @media (min-width: 721px) {
+      .step-strip {
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 6px;
+        max-height: none;
+        overflow-y: visible;
+      }
     }
 
     @media (max-width: 720px) {
-      .step-strip {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 5px;
-      }
       .brand .meta {
         display: none;
       }
@@ -139,7 +146,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 9px;
-      padding: 5px 8px;
+      padding: 4px 7px;
       text-align: left;
       display: flex;
       flex-direction: column;
@@ -156,7 +163,7 @@
     }
 
     .step-pill .num {
-      font-size: 0.68rem;
+      font-size: 0.66rem;
       color: var(--muted);
       display: flex;
       justify-content: space-between;
@@ -170,7 +177,7 @@
     }
 
     .step-pill .name {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       font-weight: 600;
       white-space: nowrap;
       overflow: hidden;
@@ -221,7 +228,7 @@
       padding: 4px 6px;
       font-size: calc(var(--base-font-px) * var(--step-font-scale));
       line-height: var(--step-line-height);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       color: var(--text);
     }
 
@@ -271,7 +278,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
     }
 
     .step-header {
@@ -302,12 +309,12 @@
       background: var(--bg);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 10px 12px;
+      padding: 12px;
       text-align: center;
     }
 
     .count-big {
-      font-size: 2.15rem;
+      font-size: 2.2rem;
       font-weight: 800;
       color: var(--accent);
       line-height: 1.05;
@@ -315,8 +322,8 @@
 
     .count-sub {
       color: var(--muted);
-      font-size: 0.8rem;
-      margin-top: 3px;
+      font-size: 0.82rem;
+      margin-top: 4px;
     }
 
     .progress-track {
@@ -336,7 +343,7 @@
 
     .tap-btn {
       width: 100%;
-      min-height: 78px;
+      min-height: 84px;
       border-radius: 14px;
       background: linear-gradient(180deg, #272d3a 0%, #1c2029 100%);
       border: 2px solid rgba(224, 184, 105, 0.45);
@@ -344,21 +351,21 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      font-size: 1.1rem;
+      gap: 3px;
+      font-size: 1.15rem;
       font-weight: 700;
       color: var(--text);
     }
 
     @media (max-width: 860px) {
       .tap-btn {
-        min-height: 60px;
+        min-height: 64px;
       }
       .count-big {
-        font-size: 1.75rem;
+        font-size: 1.8rem;
       }
       .count-readout {
-        padding: 7px 10px;
+        padding: 8px 10px;
       }
       .card {
         padding: 9px 10px;
@@ -371,15 +378,9 @@
     }
 
     .tap-btn small {
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 400;
       color: var(--muted);
-    }
-
-    .sub-actions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
     }
 
     .nav-actions {
@@ -406,7 +407,7 @@
   <div class="app">
     <header class="topbar">
       <div class="brand">
-        <h1>每日早課</h1>
+        <h1>每日功課</h1>
         <div class="meta" id="sessionMeta">載入中…</div>
       </div>
       <div class="top-controls">
@@ -415,7 +416,7 @@
       </div>
     </header>
 
-    <nav class="step-strip" id="stepStrip" aria-label="早課步驟"></nav>
+    <nav class="step-strip" id="stepStrip" aria-label="功課步驟"></nav>
 
     <main class="workspace">
       <section class="card script-card" aria-label="經文與音訊區">
@@ -453,12 +454,12 @@
 
       <aside class="card counter-card" aria-label="計數與進度區">
         <div class="step-header">
-          <h2 id="stepTitle">百字明</h2>
-          <span class="badge" id="stepBadge">1 / 6</span>
+          <h2 id="stepTitle">早課：皈依與隨念三寶</h2>
+          <span class="badge" id="stepBadge">1 / 8</span>
         </div>
 
         <div class="count-readout">
-          <div class="count-big" id="countBig">0 / 3</div>
+          <div class="count-big" id="countBig">0 / 1</div>
           <div class="count-sub" id="countSub">尚未開始</div>
           <div class="progress-track">
             <div class="progress-fill" id="progressFill"></div>
@@ -467,14 +468,8 @@
 
         <button class="tap-btn" id="tapCountBtn" type="button">
           ＋ 記數一次
-          <small id="tapHint">點擊增加遍數</small>
+          <small>點擊增加遍數</small>
         </button>
-
-        <div class="sub-actions">
-          <button id="undoBtn" type="button">－ 減 1</button>
-          <button id="markCompleteBtn" type="button">標記完成</button>
-          <button id="resetStepBtn" type="button">本步歸零</button>
-        </div>
 
         <div class="nav-actions">
           <button id="prevStepBtn" type="button">← 上一步</button>
@@ -482,7 +477,7 @@
         </div>
 
         <div class="dedication-box" id="dedicationBox" style="display:none;">
-          <strong>今日早課完成</strong>｜願以此功德迴向法界眾生，身心安穩。
+          <strong>今日早課完成</strong>｜藉此功德願證佛自性，降伏煩惱怨敵之過患，生老病死洶湧之波濤，願度眾生解脫輪迴海。
         </div>
       </aside>
     </main>
@@ -511,20 +506,91 @@
 
     const STEPS = [
       {
+        id: "morning_refuge_three_jewels",
+        title: "早課：皈依與隨念三寶",
+        target: 1,
+        audioSrc: "./audio/202612 - 早課.mp3",
+        autoCountOnAudioLoop: false,
+        styleConfig: { fontScale: 0.96, lineHeight: 1.55, pairGap: "0.25em" },
+        script: `一、皈依與隨念三寶
+我們皈依導師，佛，祂戰勝了煩惱之敵。
+是應斷已斷、應得已得，而廣說聖法的覺者。
+祂經由戒、定、慧的階梯走抵解脫。
+祂引導有緣者、無緣者、剛強者進入正道，
+使弟子得到此身、來生與究竟的快樂。
+
+我們皈依正道，法，
+法即是四聖真諦，
+法能療愈我的苦惱，不受時空的限制，
+讓實踐者超越迷惑的無知、煩惱、行動與苦果，覺悟無惑。
+
+我們皈依聖僧，
+他們超越了誤解、困惑與迷失，
+走在正道之上而身心溫柔，
+凡禮拜、供養他們，皆得蒙福。
+
+覺者曾說：
+佛、法、教團、貢獻分享、持守戒律、和這兩者的福德之果，
+以上六事皆具備無量美好的能量，應在在思念之，切莫遺忘。
+我們應讓自己的行動、言語和心態，遠離無意義又有害的十種惡行，
+也應減少飲酒，並以無害的清淨方式來營生。
+
+資財充滿變數，不知何時散離，
+而若適當將其貢獻給尊敬者，或分享給困頓苦難者，
+其福德之果則必常伴我們不離，做最好的朋友。
+
+戒律如同大地，是一切如草木之福德的母親，
+所以應無損、完整、動機純潔地持守戒律。
+以上是覺者的教導。
+
+《吉祥經》
+
+禮皈佛法僧，願一切吉祥，願今似出生，內外密吉祥。
+外即空境界，內即心境界，密即法境界，三界吉祥力，願今亦吉祥。
+空吉祥日月，星辰所圍繞，地吉祥五大，水火風所繞，中吉祥三寶，十方佛所繞，三寶吉祥力，願今亦吉祥。
+南無不達雅，南無達爾瑪雅，南無桑嘎雅。`
+      },
+      {
+        id: "seat_prayer",
+        title: "座上祈禱",
+        target: 1,
+        audioSrc: null,
+        styleConfig: { fontScale: 1.02, lineHeight: 1.6, pairGap: "0.3em" },
+        script: `《座上祈禱》
+
+四如母文
+
+瑪 囊卡倘 釀北 森間湯界 喇嘛桑結仁波切喇 梭哇碟梭
+瑪 囊卡倘 釀北 森間湯界 喇嘛棍洽確吉故喇 梭哇碟梭
+瑪 囊卡倘 釀北 森間湯界 喇嘛德謙隆覺左北故喇 梭哇碟梭
+瑪 囊卡倘 釀北 森間湯界 喇嘛兔戒住北故喇 梭哇碟梭
+
+修心祈禱文
+
+常住十方諸佛菩薩及以真上師等大善知識，祈垂念我、祈加持我：
+祈請平息我心一切顛倒染污！
+祈請助我心生一切無謬體悟！
+祈請淨除修大乘時一切障礙！
+
+供養文
+
+大地塗香敷妙花，須彌四洲日月嚴，
+觀為佛國作供獻，有情咸受清淨剎。
+願我守誓力，令此曼達供化為供養萬花雲海。`
+      },
+      {
         id: "vajrasattva_start",
         title: "百字明（開場）",
         target: 3,
-        milestone: 1,
         audioSrc: "./audio/vajrasattva_100.mp3",
         autoCountOnAudioLoop: true,
-        styleConfig: { fontScale: 0.85, lineHeight: 1.2, pairGap: "0.18em" },
+        styleConfig: { fontScale: 0.78, lineHeight: 1.2, pairGap: "0.18em" },
         htmlScript: buildVajrasattvaHtml()
       },
       {
         id: "aksobhya_praise",
         title: "不動如來咒讚",
         target: 9,
-        milestone: 3,
         audioSrc: null,
         styleConfig: { fontScale: 1.18, lineHeight: 1.85, pairGap: "0.35em" },
         script: `《不動如來咒讚》
@@ -534,16 +600,15 @@
 
 南無惹德那德拉雅雅
 
-嗡岡噶尼岡噶尼若雜尼若雜尼
-德洛札尼德洛札尼德拉薩尼德拉薩尼
-布拉地漢那布拉地漢那
-薩爾瓦噶爾瑪巴讓巴日逆美斯瓦哈`
+嗡 岡噶尼岡噶尼 若雜尼若雜尼
+德洛札尼 德洛札尼 德拉薩尼 德拉薩尼
+布拉地漢那 布拉地漢那
+薩爾瓦 噶爾瑪 巴讓 巴日 逆美 斯瓦哈`
       },
       {
         id: "acala_short",
         title: "不動明王心咒（短咒）",
         target: 108,
-        milestone: 27,
         audioSrc: null,
         styleConfig: { fontScale: 1.22, lineHeight: 1.9, pairGap: "0.4em" },
         script: `《不動明王心咒（短咒）》
@@ -557,7 +622,6 @@ Oṃ caṇḍa mahāroṣaṇa hūṃ`
         id: "marici_short",
         title: "摩利支天咒（短咒）",
         target: 108,
-        milestone: 27,
         audioSrc: null,
         styleConfig: { fontScale: 1.12, lineHeight: 1.75, pairGap: "0.3em" },
         script: `《摩利支天咒（短咒）》
@@ -576,14 +640,16 @@ Oṃ mārīcyai mam svāhā`
         id: "sitapatra_dharani",
         title: "大白傘蓋總持陀羅尼法",
         target: 1,
-        milestone: 1,
         audioSrc: "./audio/sitapatra_dharani.mp3",
         autoCountOnAudioLoop: false,
         styleConfig: { fontScale: 0.95, lineHeight: 1.45, pairGap: "0.25em" },
         script: `《大白傘蓋總持陀羅尼法》
 一、祈願（一次）
+
 吽！金剛頂髻大迴遮母、具千大臂母、有千大首母、具十萬俱胝目，不二熾燃具種相，金剛寬廣大白母、主宰三界中圍母，一切時中擁護於我人、財、眷屬。
+
 二、大咒（七次）
+
 嗡阿那雷阿那雷比剎碟比剎碟
 拜惹拜惹瓦茲惹塔日潘塔潘塔尼
 瓦茲惹巴尼呸吽吽呸斯瓦哈
@@ -593,12 +659,18 @@ Oṃ mārīcyai mam svāhā`
 我等身語意，一切鎮縛結，
 薩爾瓦阿巴那雅斯瓦哈！
 息瓦香帝估如耶斯瓦哈！
+
 三、心咒（百八）
+
 嗡薩爾瓦達他嘎達鄔師尼沙亞
 吽呸吽瑪瑪吽尼斯瓦哈
+
 四、近心咒（百八）
+
 嗡瑪瑪吽尼斯瓦哈
+
 五、讚嘆
+
 吽！頂禮大明妃：救世釋迦尊，
 頂髻放白傘，所生大力母。`
       },
@@ -606,11 +678,50 @@ Oṃ mārīcyai mam svāhā`
         id: "vajrasattva_end",
         title: "百字明（結尾）",
         target: 3,
-        milestone: 1,
         audioSrc: "./audio/vajrasattva_100.mp3",
         autoCountOnAudioLoop: true,
-        styleConfig: { fontScale: 0.85, lineHeight: 1.2, pairGap: "0.18em" },
+        styleConfig: { fontScale: 0.78, lineHeight: 1.2, pairGap: "0.18em" },
         htmlScript: buildVajrasattvaHtml()
+      },
+      {
+        id: "evening_practice",
+        title: "晚課",
+        target: 1,
+        audioSrc: "./audio/202612 - 晚課.mp3",
+        autoCountOnAudioLoop: false,
+        styleConfig: { fontScale: 0.96, lineHeight: 1.55, pairGap: "0.25em" },
+        script: `《晚課》
+
+三十五佛懺與迴向
+我 xxx
+皈依佛、皈依法、皈依僧。
+皈依如來、應供、正等正覺釋迦能仁。
+皈依金剛不壞佛、皈依寶光佛、皈依龍尊王佛、皈依精進軍佛、皈依精進喜佛、皈依寶火佛、皈依寶月光佛、皈依現無愚佛、皈依寶月佛、皈依無垢佛、皈依勇施佛、皈依清淨佛、皈依清淨施佛、皈依娑留那佛、皈依水天佛、皈依堅德佛、皈依栴檀功德佛、皈依無量掬光佛、皈依光德佛、皈依無憂德佛、皈依那羅延佛、皈依功德華佛、皈依清淨光遊戲神通佛、皈依蓮花光遊戲神通佛、皈依財功德佛、皈依德念佛、皈依善名稱功德佛、皈依紅焰帝幢王佛、皈依善遊步功德佛、皈依鬥戰勝佛、皈依善遊步佛、皈依周匝莊嚴功德佛、皈依寶華遊步佛、皈依如來應供正等正覺寶蓮花善住須彌山王佛。
+
+如上的覺者們常住於宇宙之中，請你們憫念我。
+首先，我從無始的生命流轉至今日，所造過的一切重罪，
+包括：偷竊三寶的財物、五無間罪、十不善行等，
+不論是我自己做，或是唆使他人做，或贊成他人做。
+這一切的罪業，若我曾覆藏秘密而不發露，
+以致將讓我走向地獄、餓鬼、畜生、邊地、受霸凌、耽於新樂、失能之途，
+或是使我偏執、無法接觸覺者之教等。
+
+現今，我在智慧之眼普照宇宙的一切覺者前，
+向你們表白發露自己曾造下的這些罪障，
+毫不覆藏，並希望不再造作。
+
+請你們再次憫念我，為我作證，聽我立誓。
+我從無始的生命流轉至今日，
+曾經樂於分享資源，乃至拿一把食物給小動物吃等，
+或是清淨持戒、無欲獨身、成熟生靈、立志覺悟或走向覺悟等。
+如是一切的善行，我願將其合集一處，
+全然投入於創造無上正等正覺。
+
+我依循過去、現在、和未來一切覺者的方式來祈願。
+眾罪皆懺悔，諸福盡隨喜，及請佛功德，願成無上智，
+去來現在佛，於眾生最勝，無量功德海，合掌皈命禮。
+身語意十惡，我今皆懺悔，三毒至三門，造作諸惡罪，
+無始直至今日，十惡五無間，一切諸罪障，我今皆懺悔。`
       }
     ];
 
@@ -619,10 +730,10 @@ Oṃ mārīcyai mam svāhā`
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
 
-    const STORAGE_KEY = "morning_chanting_pwa_v6";
+    const STORAGE_KEY = "morning_chanting_pwa_v16";
 
     function defaultBaseFontPx() {
-      return window.innerWidth <= 600 ? 15 : 18;
+      return window.innerWidth <= 600 ? 13 : 18;
     }
 
     function defaultState() {
@@ -676,7 +787,6 @@ Oṃ mārīcyai mam svāhā`
       countSub: document.getElementById("countSub"),
       progressFill: document.getElementById("progressFill"),
       tapCountBtn: document.getElementById("tapCountBtn"),
-      tapHint: document.getElementById("tapHint"),
       dedicationBox: document.getElementById("dedicationBox"),
       wakeLockBtn: document.getElementById("wakeLockBtn"),
       autoScrollBtn: document.getElementById("autoScrollBtn"),
@@ -688,28 +798,11 @@ Oṃ mārīcyai mam svāhā`
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function triggerHaptic(pattern = 18) {
-      if (navigator.vibrate) {
-        navigator.vibrate(pattern);
-      }
-    }
-
     function setCount(idx, nextVal) {
       const target = STEPS[idx].target;
       const clamped = Math.max(0, Math.min(target, nextVal));
-      const prev = state.counts[idx];
       state.counts[idx] = clamped;
       saveState();
-
-      if (clamped > prev) {
-        if (clamped === target) {
-          triggerHaptic([35, 60, 35]);
-        } else if (STEPS[idx].milestone > 1 && clamped % STEPS[idx].milestone === 0) {
-          triggerHaptic([25, 45, 25]);
-        } else {
-          triggerHaptic(16);
-        }
-      }
       render();
     }
 
@@ -851,18 +944,12 @@ Oṃ mārīcyai mam svāhā`
       el.countBig.textContent = `${count} / ${step.target}`;
       el.countSub.textContent = count >= step.target ? "已完成本步" : `尚餘 ${step.target - count} 次`;
       el.progressFill.style.width = `${Math.min(100, (count / step.target) * 100)}%`;
-      el.tapHint.textContent = step.milestone > 1
-        ? `每 ${step.milestone} 遍震動提示`
-        : "點擊增加遍數";
 
       el.dedicationBox.style.display = completedSteps === STEPS.length ? "block" : "none";
       configureAudioForStep(step, idx);
     }
 
     document.getElementById("tapCountBtn").addEventListener("click", () => incrementCurrent(false));
-    document.getElementById("undoBtn").addEventListener("click", () => setCount(state.currentIndex, state.counts[state.currentIndex] - 1));
-    document.getElementById("markCompleteBtn").addEventListener("click", () => setCount(state.currentIndex, STEPS[state.currentIndex].target));
-    document.getElementById("resetStepBtn").addEventListener("click", () => setCount(state.currentIndex, 0));
     document.getElementById("prevStepBtn").addEventListener("click", () => {
       state.currentIndex = Math.max(0, state.currentIndex - 1);
       saveState();
@@ -879,7 +966,7 @@ Oṃ mārīcyai mam svāhā`
       render();
     });
     document.getElementById("fontSmallerBtn").addEventListener("click", () => {
-      state.baseFontPx = Math.max(12, state.baseFontPx - 2);
+      state.baseFontPx = Math.max(11, state.baseFontPx - 1);
       saveState();
       render();
     });
