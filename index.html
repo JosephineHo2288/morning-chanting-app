@@ -208,18 +208,8 @@
 
     .script-card {
       display: grid;
-      grid-template-rows: auto minmax(0, 1fr) auto;
+      grid-template-rows: minmax(0, 1fr) auto;
       gap: 6px;
-    }
-
-    .script-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-      padding-bottom: 5px;
-      border-bottom: 1px solid var(--border);
     }
 
     .script-box {
@@ -252,6 +242,13 @@
     .mantra-sa,
     .mantra-zh {
       display: block;
+    }
+
+    .step-dedication-note {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(224, 184, 105, 0.35);
+      line-height: 1.5;
     }
 
     .audio-panel {
@@ -420,24 +417,6 @@
 
     <main class="workspace">
       <section class="card script-card" aria-label="經文與音訊區">
-        <div class="script-toolbar">
-          <div class="audio-row">
-            <button id="fontSmallerBtn" type="button">A-</button>
-            <button id="fontLargerBtn" type="button">A+</button>
-          </div>
-          <div class="audio-row">
-            <button id="autoScrollBtn" type="button">捲動：關</button>
-            <label class="status-note">
-              速
-              <select id="scrollSpeedSelect" style="background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px 4px;">
-                <option value="12">慢</option>
-                <option value="22" selected>中</option>
-                <option value="36">快</option>
-              </select>
-            </label>
-          </div>
-        </div>
-
         <div class="script-box" id="scriptBox"></div>
 
         <div class="audio-panel" id="audioPanel" style="display:none;">
@@ -497,11 +476,14 @@
       ["Vajrī Bhava Mahā Samaya Satva Āḥ", "班則巴哇嘛哈薩嘛雅薩埵阿吽呸"]
     ];
 
-    function buildVajrasattvaHtml() {
+    function buildVajrasattvaHtml(includeClosingDedication = false) {
       const pairsHtml = VAJRASATTVA_PAIRS.map(
         ([sa, zh]) => `<div class="mantra-pair"><span class="mantra-sa">${sa}</span><span class="mantra-zh">${zh}</span></div>`
       ).join("");
-      return `<div class="mantra-title">《金剛薩埵百字明咒》</div>${pairsHtml}`;
+      const dedicationHtml = includeClosingDedication
+        ? `<div class="step-dedication-note"><strong>日課完成</strong>｜迴向文 藉此功德願證佛自性，降伏煩惱怨敵之過患，生老病死洶湧之波濤，願度眾生解脫輪迴海。</div>`
+        : "";
+      return `<div class="mantra-title">《金剛薩埵百字明咒》</div>${pairsHtml}${dedicationHtml}`;
     }
 
     const STEPS = [
@@ -585,7 +567,7 @@
         audioSrc: "./audio/vajrasattva_100.mp3",
         autoCountOnAudioLoop: true,
         styleConfig: { fontScale: 0.78, lineHeight: 1.2, pairGap: "0.18em" },
-        htmlScript: buildVajrasattvaHtml()
+        htmlScript: buildVajrasattvaHtml(false)
       },
       {
         id: "aksobhya_praise",
@@ -681,7 +663,7 @@ Oṃ mārīcyai mam svāhā`
         audioSrc: "./audio/vajrasattva_100.mp3",
         autoCountOnAudioLoop: true,
         styleConfig: { fontScale: 0.78, lineHeight: 1.2, pairGap: "0.18em" },
-        htmlScript: buildVajrasattvaHtml()
+        htmlScript: buildVajrasattvaHtml(true)
       },
       {
         id: "evening_practice",
@@ -730,7 +712,7 @@ Oṃ mārīcyai mam svāhā`
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
 
-    const STORAGE_KEY = "morning_chanting_pwa_v16";
+    const STORAGE_KEY = "morning_chanting_pwa_v19";
 
     function defaultBaseFontPx() {
       return window.innerWidth <= 600 ? 13 : 18;
@@ -769,8 +751,6 @@ Oṃ mārīcyai mam svāhā`
 
     let state = loadState();
     let wakeLockSentinel = null;
-    let scrollTimer = null;
-    let isAutoScrolling = false;
     let lastTapTime = 0;
 
     const el = {
@@ -788,9 +768,7 @@ Oṃ mārīcyai mam svāhā`
       progressFill: document.getElementById("progressFill"),
       tapCountBtn: document.getElementById("tapCountBtn"),
       dedicationBox: document.getElementById("dedicationBox"),
-      wakeLockBtn: document.getElementById("wakeLockBtn"),
-      autoScrollBtn: document.getElementById("autoScrollBtn"),
-      scrollSpeedSelect: document.getElementById("scrollSpeedSelect")
+      wakeLockBtn: document.getElementById("wakeLockBtn")
     };
 
     function saveState() {
@@ -814,31 +792,6 @@ Oṃ mārīcyai mam svāhā`
       }
       const idx = state.currentIndex;
       setCount(idx, state.counts[idx] + 1);
-    }
-
-    function stopAutoScroll() {
-      isAutoScrolling = false;
-      clearInterval(scrollTimer);
-      scrollTimer = null;
-      el.autoScrollBtn.textContent = "捲動：關";
-      el.autoScrollBtn.classList.remove("active");
-    }
-
-    function toggleAutoScroll() {
-      if (isAutoScrolling) {
-        stopAutoScroll();
-        return;
-      }
-      isAutoScrolling = true;
-      el.autoScrollBtn.textContent = "捲動：開";
-      el.autoScrollBtn.classList.add("active");
-      const pxPerSec = Number(el.scrollSpeedSelect.value) || 22;
-      scrollTimer = setInterval(() => {
-        el.scriptBox.scrollTop += pxPerSec / 10;
-        if (el.scriptBox.scrollTop + el.scriptBox.clientHeight >= el.scriptBox.scrollHeight - 2) {
-          stopAutoScroll();
-        }
-      }, 100);
     }
 
     async function toggleWakeLock() {
@@ -910,7 +863,6 @@ Oṃ mārīcyai mam svāhā`
 
       el.sessionMeta.textContent = `${state.date}｜完成 ${completedSteps}/${STEPS.length}`;
       el.scriptBox.scrollTop = 0;
-      stopAutoScroll();
 
       el.stepStrip.innerHTML = "";
       STEPS.forEach((s, i) => {
@@ -965,17 +917,6 @@ Oṃ mārīcyai mam svāhā`
       saveState();
       render();
     });
-    document.getElementById("fontSmallerBtn").addEventListener("click", () => {
-      state.baseFontPx = Math.max(11, state.baseFontPx - 1);
-      saveState();
-      render();
-    });
-    document.getElementById("fontLargerBtn").addEventListener("click", () => {
-      state.baseFontPx = Math.min(30, state.baseFontPx + 2);
-      saveState();
-      render();
-    });
-    document.getElementById("autoScrollBtn").addEventListener("click", toggleAutoScroll);
     document.getElementById("wakeLockBtn").addEventListener("click", toggleWakeLock);
     document.getElementById("playAudioBtn").addEventListener("click", () => {
       el.audioPlayer.play().catch(() => {
